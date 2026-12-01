@@ -94,11 +94,22 @@ build.py       билдер
 return [
     'app_name' => 'ZayenMassage',
     'app_tagline' => 'веб-мессенджер',
+    'donate_ton' => 'UQCPlWlN5YBMCmYps04PjsMNwgmY18GVxzZuLrz0Q_1tBvIm',
     'owner_login' => 'owner',
     'owner_password' => 'owner',
     'db_path' => __DIR__ . '/data/zayenmassage.sqlite',
 ];
 ```
+
+## Поддержать проект
+
+Если ZayenMassage оказался полезен — можно поддержать разработку. Кошелёк TON:
+
+```
+UQCPlWlN5YBMCmYps04PjsMNwgmY18GVxzZuLrz0Q_1tBvIm
+```
+
+Адрес настраивается в `config.php` параметром `donate_ton` — сборщик сборок переносит его в каждую сборку.
 
 ## Лицензия
 

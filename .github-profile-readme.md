@@ -42,6 +42,16 @@ python build.py --name MyChat --port 8080 --php /usr/bin/php
 
 ---
 
+### Поддержать
+
+Если проект оказался полезен — можно поддержать разработку. Кошелёк TON:
+
+```
+UQCPlWlN5YBMCmYps04PjsMNwgmY18GVxzZuLrz0Q_1tBvIm
+```
+
+---
+
 <p align="center">
   <a href="https://github.com/ZayenDev/ZayenMassage">ZayenMassage</a>
 </p>

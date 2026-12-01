@@ -18,6 +18,7 @@ function ts_config(): array
         'app_name' => 'ZayenMassage',
         'app_tagline' => 'мессенджер',
         'db_name' => 'zayenmassage.sqlite',
+        'donate_ton' => 'UQCPlWlN5YBMCmYps04PjsMNwgmY18GVxzZuLrz0Q_1tBvIm',
     ];
     if (is_file($file)) {
         $loaded = require $file;

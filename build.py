@@ -75,6 +75,7 @@ def write_config(app_name, tagline):
         "return [\n"
         "    'app_name' => " + php_str(app_name) + ",\n"
         "    'app_tagline' => " + php_str(tagline) + ",\n"
+        "    'donate_ton' => 'UQCPlWlN5YBMCmYps04PjsMNwgmY18GVxzZuLrz0Q_1tBvIm',\n"
         "    'owner_login' => 'owner',\n"
         "    'owner_password' => 'owner',\n"
         "];\n"
