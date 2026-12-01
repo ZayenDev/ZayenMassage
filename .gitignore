@@ -1,0 +1,23 @@
+﻿# База и данные (создаются при первом запуске)
+data/*.sqlite
+data/*.sqlite-*
+data/events/
+data/*.log
+config.php
+
+# Локальная portable-сборка PHP
+php/
+runtime/
+
+# Результаты сборки
+dist/
+*.zip
+launcher/Program.cs
+
+# Системный и редакторский мусор
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+__pycache__/

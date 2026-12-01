@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d10">
+  <title>{{appName}} — мессенджер</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.php">
+</head>
+<body>
+<div class="backdrop" aria-hidden="true">
+  <span class="orb orb-a"></span>
+  <span class="orb orb-b"></span>
+  <span class="orb orb-c"></span>
+  <span class="mesh"></span>
+</div>
+
+<main class="stage" id="stage">
+
+  
+  <section class="auth" id="authScreen">
+    <div class="auth-card glass">
+      <div class="mark">
+        <div class="mark-logo">{{initials}}</div>
+        <div>
+          <strong>{{appName}}</strong>
+          <small>{{tagline}}</small>
+        </div>
+      </div>
+
+      <div class="auth-body" id="loginPanel">
+        <h1>Добро пожаловать</h1>
+        <p class="muted">Войдите, чтобы продолжить общение</p>
+
+        <label class="field">
+          <span>Username или email</span>
+          <input id="loginName" type="text" autocomplete="username" placeholder="anna" spellcheck="false">
+        </label>
+        <label class="field">
+          <span>Пароль</span>
+          <div class="inline">
+            <input id="loginPass" type="password" autocomplete="current-password" placeholder="••••••••">
+            <button class="ghost" type="button" data-eye="loginPass">Показать</button>
+          </div>
+        </label>
+
+        <div class="err" id="loginError" role="alert"></div>
+        <button class="cta" id="loginBtn" type="button">Войти</button>
+        <p class="switch-line">Нет аккаунта? <button class="link" id="openRegister" type="button">Создать аккаунт</button></p>
+      </div>
+
+      <div class="auth-body hidden" id="registerPanel">
+        <h1>Создать аккаунт</h1>
+        <p class="muted">Шаг <span id="stepLabel">1</span> из 3</p>
+        <div class="steps"><i class="on"></i><i></i><i></i></div>
+
+        <div class="reg" data-step="1">
+          <label class="field">
+            <span>Email</span>
+            <input id="regEmail" type="email" autocomplete="email" placeholder="you@{{domain}}" spellcheck="false">
+          </label>
+          <label class="field">
+            <span>Пароль</span>
+            <div class="inline">
+              <input id="regPass" type="password" autocomplete="new-password" placeholder="минимум 8 символов">
+              <button class="ghost" type="button" data-eye="regPass">Показать</button>
+            </div>
+          </label>
+          <div class="strength"><i></i><i></i><i></i><i></i></div>
+          <p class="hint" id="passHint">Пароль должен быть не короче 8 символов</p>
+        </div>
+
+        <div class="reg hidden" data-step="2">
+          <label class="field">
+            <span>Полное имя</span>
+            <input id="regName" type="text" autocomplete="name" placeholder="Анна Соколова">
+          </label>
+          <label class="field">
+            <span>Username</span>
+            <div class="inline">
+              <b class="prefix">@</b>
+              <input id="regUser" type="text" autocomplete="off" placeholder="anna" spellcheck="false">
+            </div>
+          </label>
+          <p class="hint">Username: 3–32 символа, латиница, цифры, точка, подчёркивание или дефис</p>
+        </div>
+
+        <div class="reg hidden" data-step="3">
+          <label class="field">
+            <span>О себе <em>(необязательно)</em></span>
+            <input id="regBio" type="text" maxlength="120" placeholder="Пара слов о себе">
+          </label>
+          <label class="agree">
+            <input type="checkbox" id="regAgree">
+            <span>Создаю аккаунт в {{appName}} и принимаю правила сервиса</span>
+          </label>
+        </div>
+
+        <div class="err" id="regError" role="alert"></div>
+        <div class="row">
+          <button class="ghost wide" id="regBack" type="button">Назад</button>
+          <button class="cta" id="regNext" type="button">Продолжить</button>
+        </div>
+        <p class="switch-line">Уже есть аккаунт? <button class="link" id="openLogin" type="button">Войти</button></p>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="app hidden" id="appScreen">
+    <aside class="sidebar glass" id="sidebar">
+      <header class="sidebar-top">
+        <button class="avatar" id="meAvatar" type="button" title="Профиль"></button>
+        <div class="search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="searchInput" type="search" placeholder="Поиск" autocomplete="off">
+        </div>
+        <button class="icon-btn" id="newChatBtn" type="button" title="Новый чат">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </header>
+
+      <div class="chips" id="filters">
+        <button class="chip on" data-filter="all" type="button">Все</button>
+        <button class="chip" data-filter="direct" type="button">Личные</button>
+        <button class="chip" data-filter="group" type="button">Группы</button>
+        <button class="chip" data-filter="general" type="button">Общий</button>
+      </div>
+
+      <div class="room-list" id="roomList"></div>
+
+      <footer class="sidebar-nav">
+        <button class="nav on" data-view="chats" type="button">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+          <span>Чаты</span>
+        </button>
+        <button class="nav" data-view="contacts" type="button">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>
+          <span>Контакты</span>
+        </button>
+        <button class="nav" data-view="settings" type="button">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.2-2.9l-.1-.1A2 2 0 1 1 6.9 5.2l.1.1A1.7 1.7 0 0 0 9.9 4.1a2 2 0 1 1 4 0A1.7 1.7 0 0 0 16.8 5.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4Z"/></svg>
+          <span>Настройки</span>
+        </button>
+      </footer>
+    </aside>
+
+    <section class="chat glass" id="chatPane">
+      <div class="chat-empty" id="chatEmpty">
+        <div class="empty-art">
+          <span class="eb eb1"></span>
+          <span class="eb eb2"></span>
+          <span class="eb eb3"></span>
+        </div>
+        <h2>Выберите чат</h2>
+        <p class="muted">Откройте диалог, найдите человека через поиск или создайте группу</p>
+      </div>
+
+      <div class="chat-window hidden" id="chatWindow">
+        <header class="chat-top">
+          <button class="icon-btn mobile-only" id="backBtn" type="button" title="Назад">
+            <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button class="chat-peer" id="chatPeer" type="button">
+            <span class="avatar sm" id="chatAvatar"></span>
+            <span class="chat-peer-txt">
+              <strong id="chatTitle"></strong>
+              <small id="chatStatus"></small>
+            </span>
+          </button>
+          <div class="chat-tools">
+            <button class="icon-btn" id="chatGiftBtn" type="button" title="Отправить подарок">
+              <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 13h18M12 8v13"/><path d="M12 8S9 3 6.5 4.5 8.5 8 12 8ZM12 8s3-5 5.5-3.5S15.5 8 12 8Z"/></svg>
+            </button>
+            <button class="icon-btn" id="chatInfoBtn" type="button" title="Профиль">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="messages" id="messages"></div>
+        <div class="typing" id="typingLine"></div>
+
+        <form class="composer" id="composer">
+          <textarea id="composerInput" rows="1" placeholder="Сообщение" maxlength="4000"></textarea>
+          <button class="send" type="submit" title="Отправить">
+            <svg viewBox="0 0 24 24"><path d="M4 12 20 4l-4.5 16-4-6.5L4 12Z"/></svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <aside class="panel glass" id="detailPane">
+      <button class="icon-btn panel-close" id="closeDetail" type="button" title="Закрыть">
+        <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="panel-body" id="detailBody"></div>
+    </aside>
+  </section>
+</main>
+
+
+<div class="overlay hidden" id="giftOverlay">
+  <div class="sheet glass" id="giftSheet"></div>
+</div>
+
+
+<div class="overlay hidden" id="newChatOverlay">
+  <div class="sheet glass">
+    <header class="sheet-top">
+      <h3>Новый чат</h3>
+      <button class="icon-btn" id="closeNewChat" type="button" title="Закрыть">
+        <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <label class="field">
+      <span>Поиск по username или имени</span>
+      <input id="modalSearch" type="text" placeholder="начните вводить" autocomplete="off" spellcheck="false">
+    </label>
+    <div class="results" id="modalResults"></div>
+    <div class="divider"><span>или</span></div>
+    <label class="field">
+      <span>Название группы</span>
+      <input id="groupTitle" type="text" placeholder="Команда {{appName}}" maxlength="80">
+    </label>
+    <label class="field">
+      <span>Участники (username через запятую)</span>
+      <input id="groupMembers" type="text" placeholder="mike, olga" autocomplete="off" spellcheck="false">
+    </label>
+    <button class="cta" id="createGroupBtn" type="button">Создать группу</button>
+    <div class="err" id="modalError" role="alert"></div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script src="/app.js" type="module"></script>
+</body>
+</html>
+
